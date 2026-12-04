@@ -8,6 +8,9 @@ A cross-platform desktop application for parsing, analyzing, and comparing Gauss
 
 [Features](#-features--功能) · [Quick Start](#-quick-start--快速开始) · [Documentation](#-documentation--文档) · [Contributing](CONTRIBUTION.md)
 
+📄 Documentation: https://c2j.github.io/WDRProbe/
+📄 文档站点：https://c2j.github.io/WDRProbe/（含离线包 WDRProbe-docs-offline.zip 下载）
+
 </div>
 
 ---
