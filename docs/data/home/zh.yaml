@@ -1,0 +1,126 @@
+sections:
+  - hero
+  - command-box
+  - cards
+  - metrics
+  - faq
+  - cta
+
+hero:
+  eyebrow: GaussDB · openGauss · WDR 报告
+  title_lines:
+    - 可视化诊断 GaussDB
+    - 负载诊断报告。
+  desc: >
+    WDRProbe 把 GaussDB/OpenGauss 的 WDR HTML 报告解析进 SQLite,
+    提供桌面应用、CLI 与终端 UI——对比分析、执行计划可视化、
+    SQL 审计与阈值告警一应俱全。
+  note: Tauri v1 桌面应用 + Rust CLI/TUI。刻意没有 MCP server。
+  actions:
+    - label: 快速上手
+      url: zh/docs/
+      icon: fa-solid fa-book-open
+      style: primary
+    - label: 桌面应用
+      url: zh/docs/desktop-app/
+      icon: fa-solid fa-desktop
+      style: ghost
+
+command-box:
+  eyebrow: 一条命令
+  title: 用 CLI 导入一份 WDR 报告
+  code: |
+    cargo build --release -p wdrprobe-cli
+    ./target/release/wdrprobe import --file report.html --instance prod-01
+    ./target/release/wdrprobe analyze --report-id 1 --format json
+  lang: bash
+  note: 或在 Desktop/ 下运行 `npm run tauri:dev` 使用完整 GUI。
+
+cards:
+  eyebrow: 分析内容
+  title: 一个 core,三个界面
+  columns: 3
+  link_label: 阅读指南
+  items:
+    - name: WDR 解析
+      icon: fa-solid fa-file-code
+      meta: opengauss v1 + v2
+      desc: 用 scraper 把 HTML 报告解析进 SQLite——实例元数据、Top SQL、等待事件、对象统计、缓存 I/O。
+      url: zh/docs/architecture/
+    - name: 报告对比
+      icon: fa-solid fa-code-compare
+      meta: 基线对比目标
+      desc: SQL 差异、等待事件变化、统计偏移,给出 improved/degraded 判定。
+      url: zh/docs/desktop-app/
+    - name: 执行计划可视化
+      icon: fa-solid fa-sitemap
+      meta: EXPLAIN · ANALYZE · PERFORMANCE
+      desc: 交互式执行计划树、计划 diff、热力图与瀑布图视图,13 条内置规则。
+      url: zh/docs/desktop-app/
+    - name: SQL 审计
+      icon: fa-solid fa-shield-halved
+      meta: 反模式检测
+      desc: 全表扫描、缺索引、统计过期、笛卡尔积——附重写建议。
+      url: zh/docs/desktop-app/
+    - name: CLI + TUI
+      icon: fa-solid fa-terminal
+      meta: wdrprobe · wdrprobe-tui
+      desc: 可脚本化的 import/list/analyze/audit/export,加 ratatui 终端浏览器——同一 SQLite 库。
+      url: zh/docs/cli-reference/
+    - name: 阈值告警
+      icon: fa-solid fa-sliders
+      meta: 4 类 · 预设模板
+      desc: SQL / Wait / System / AI 阈值,支持模板、批量编辑与历史。
+      url: zh/docs/desktop-app/
+
+metrics:
+  eyebrow: 自己数一遍
+  title: 当前版本的接口规模
+  desc: 每个数字都能对照 WDRProbe 仓库核实。
+  columns: 4
+  items:
+    - value: "4"
+      label: workspace 成员
+      desc: core、cli、tui、desktop(src-tauri)
+      icon: fa-brands fa-rust
+    - value: "45"
+      label: IPC 命令
+      desc: commands/ 下的 #[tauri::command] 处理器
+      icon: fa-solid fa-bolt
+    - value: "2"
+      label: WDR 格式
+      desc: opengauss v1 与 v2 HTML
+      icon: fa-solid fa-file-code
+    - value: "3"
+      label: 操作系统家族
+      desc: macOS、Linux、Windows 构建
+      icon: fa-solid fa-desktop
+
+faq:
+  eyebrow: 常见问题
+  title: 开始之前
+  items:
+    - question: 需要数据库连接吗?
+      answer: >
+        不需要。WDRProbe 在本地把导出的 WDR HTML 解析进 SQLite——
+        从不连接 GaussDB。
+      open: true
+    - question: 有 MCP server 吗?
+      answer: >
+        没有——这是有意设计。WDRProbe 是桌面/IPC 工具;
+        自动化走 wdrprobe CLI 或 Tauri 命令。
+    - question: 各界面共享数据吗?
+      answer: >
+        共享。桌面、CLI、TUI 读同一套 SQLite schema——
+        导入一次,任意界面都能浏览。
+    - question: 前端有测试吗?
+      answer: >
+        没有测试框架——CI 只跑 `tsc --noEmit`。Rust 门禁是
+        Desktop/src-tauri 下的 clippy + cargo test。
+
+cta:
+  title: 从快速上手指南开始。
+  desc: 构建 CLI、导入第一份 WDR 报告、打开桌面应用。
+  label: 阅读文档
+  url: zh/docs/
+  style: primary

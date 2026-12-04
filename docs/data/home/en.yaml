@@ -1,0 +1,126 @@
+sections:
+  - hero
+  - command-box
+  - cards
+  - metrics
+  - faq
+  - cta
+
+hero:
+  eyebrow: GaussDB · openGauss · WDR reports
+  title_lines:
+    - Diagnose GaussDB workload
+    - reports, visually.
+  desc: >
+    WDRProbe parses GaussDB/OpenGauss WDR HTML reports into SQLite and gives
+    you a desktop app, a CLI, and a terminal UI — comparison, execution-plan
+    visualization, SQL audit, and threshold alerts included.
+  note: Tauri v1 desktop app + Rust CLI/TUI. No MCP server by design.
+  actions:
+    - label: Get started
+      url: docs/
+      icon: fa-solid fa-book-open
+      style: primary
+    - label: Desktop app
+      url: docs/desktop-app/
+      icon: fa-solid fa-desktop
+      style: ghost
+
+command-box:
+  eyebrow: One command
+  title: Import a WDR report from the CLI
+  code: |
+    cargo build --release -p wdrprobe-cli
+    ./target/release/wdrprobe import --file report.html --instance prod-01
+    ./target/release/wdrprobe analyze --report-id 1 --format json
+  lang: bash
+  note: Or run `npm run tauri:dev` in Desktop/ for the full GUI.
+
+cards:
+  eyebrow: What it analyzes
+  title: One core, three surfaces
+  columns: 3
+  link_label: Read the guide
+  items:
+    - name: WDR parsing
+      icon: fa-solid fa-file-code
+      meta: opengauss v1 + v2
+      desc: HTML reports parsed with scraper into SQLite — instance metadata, Top SQL, wait events, object stats, cache I/O.
+      url: docs/architecture/
+    - name: Report comparison
+      icon: fa-solid fa-code-compare
+      meta: baseline vs targets
+      desc: SQL deltas, wait-event shifts, stat changes with improved/degraded verdicts.
+      url: docs/desktop-app/
+    - name: Plan visualizer
+      icon: fa-solid fa-sitemap
+      meta: EXPLAIN · ANALYZE · PERFORMANCE
+      desc: Interactive execution-plan trees, plan diff, heatmap and waterfall views, 13 built-in rules.
+      url: docs/desktop-app/
+    - name: SQL audit
+      icon: fa-solid fa-shield-halved
+      meta: anti-patterns
+      desc: Full scans, missing indexes, stale stats, Cartesian products — with rewrite suggestions.
+      url: docs/desktop-app/
+    - name: CLI + TUI
+      icon: fa-solid fa-terminal
+      meta: wdrprobe · wdrprobe-tui
+      desc: Scriptable import/list/analyze/audit/export, plus a ratatui terminal browser — same SQLite store.
+      url: docs/cli-reference/
+    - name: Threshold alerts
+      icon: fa-solid fa-sliders
+      meta: 4 categories · presets
+      desc: SQL / Wait / System / AI thresholds with templates, batch edit, and history.
+      url: docs/desktop-app/
+
+metrics:
+  eyebrow: Count it yourself
+  title: Surfaces in the current release
+  desc: Every number is checkable against the WDRProbe repository.
+  columns: 4
+  items:
+    - value: "4"
+      label: workspace members
+      desc: core, cli, tui, desktop (src-tauri)
+      icon: fa-brands fa-rust
+    - value: "45"
+      label: IPC commands
+      desc: #[tauri::command] handlers in commands/
+      icon: fa-solid fa-bolt
+    - value: "2"
+      label: WDR formats
+      desc: opengauss v1 and v2 HTML
+      icon: fa-solid fa-file-code
+    - value: "3"
+      label: OS families
+      desc: macOS, Linux, Windows builds
+      icon: fa-solid fa-desktop
+
+faq:
+  eyebrow: Questions
+  title: Before you start
+  items:
+    - question: Do I need a database connection?
+      answer: >
+        No. WDRProbe analyzes exported WDR HTML files locally into SQLite —
+        it never connects to GaussDB.
+      open: true
+    - question: Is there an MCP server?
+      answer: >
+        No — deliberately. WDRProbe is a desktop/IPC tool; automation goes
+        through the wdrprobe CLI or the Tauri commands.
+    - question: Which surfaces share the data?
+      answer: >
+        All of them. Desktop, CLI, and TUI read the same SQLite schema —
+        import once and browse from any surface.
+    - question: Does the frontend have tests?
+      answer: >
+        No test framework — CI only runs `tsc --noEmit`. Rust gates are
+        clippy + cargo test in Desktop/src-tauri.
+
+cta:
+  title: Start from the getting-started guide.
+  desc: Build the CLI, import your first WDR report, and open the desktop app.
+  label: Read the docs
+  url: docs/
+  style: primary
